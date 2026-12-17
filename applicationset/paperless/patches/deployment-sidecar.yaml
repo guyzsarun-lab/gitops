@@ -32,13 +32,13 @@ spec:
         - name: PAPERLESS_TIKA_ENDPOINT
           value: http://localhost:9998
       - name: gotenberg
-        image: docker.io/gotenberg/gotenberg:8.25
+        image: docker.io/gotenberg/gotenberg:8.40
         command:
           - "gotenberg"
           - "--chromium-disable-javascript=true"
-          - "--chromium-allow-list=file:///tmp/.*"
+          - "--chromium-allow-list=^file:///tmp/.*"
       - name: tika
-        image: docker.io/apache/tika:3.2.3.0
+        image: docker.io/apache/tika:3.4.0.0
       volumes:
       - name: paperless-data
         persistentVolumeClaim:

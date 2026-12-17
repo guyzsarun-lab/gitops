@@ -11,11 +11,17 @@ spec:
           httpGet:
             path: /
             port: 8000
+            httpHeaders:
+            - name: Host
+              value: localhost
           periodSeconds: 10
           failureThreshold: 30
         readinessProbe:
           httpGet:
             path: /
             port: 8000
+            httpHeaders:
+            - name: Host
+              value: localhost
           periodSeconds: 10
           failureThreshold: 5
