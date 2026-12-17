@@ -10,6 +10,7 @@ kiali-server:
       authentication_timeout: 86400
     strategy: openid
   deployment:
+    replicas: 0
     resources:
       requests:
         cpu: "10m"
