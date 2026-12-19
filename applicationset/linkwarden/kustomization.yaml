@@ -3,9 +3,11 @@ kind: Kustomization
 resources:
 - ../base
 - volume.yaml
-- vs.yaml
 - linkwarden-secret.yaml
 namePrefix: linkwarden-
+replicas:
+- name: application
+  count: 0
 images:
 - name: ghcr.io/guyzsarun-lab/base
   newName: ghcr.io/linkwarden/linkwarden
