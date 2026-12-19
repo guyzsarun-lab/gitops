@@ -1,7 +1,38 @@
 kube-prometheus-stack:
+  defaultRules:
+    create: false
+
+  kubeApiServer:
+    enabled: false
+  kubeControllerManager:
+    enabled: false
+  kubeScheduler:
+    enabled: false
+  kubeEtcd:
+    enabled: false
+  coreDns:
+    enabled: false
+
+  kubelet:
+    serviceMonitor:
+      kubelet: false
+      probes: false
+      resource: false
+      cAdvisor: true
+      cAdvisorInterval: "180s"
+
+  prometheus-node-exporter:
+    prometheus:
+      monitor:
+        metricRelabelings:
+          - sourceLabels: [__name__]
+            regex: "node_systemd_unit_state"
+            action: drop
+
   grafana:
     adminPassword: password
     assertNoLeakedSecrets: false
+    defaultDashboardsEnabled: false
     resources:
       limits:
         cpu: 200m
@@ -17,13 +48,24 @@ kube-prometheus-stack:
       enabled: false
 
     sidecar:
-      resources:
-        limits:
-          cpu: 50m
-          memory: 100Mi
-        requests:
-          cpu: 10m
-          memory: 50Mi
+      dashboards:
+        enabled: false
+      datasources:
+        enabled: false
+
+    datasources:
+      datasources.yaml:
+        apiVersion: 1
+        datasources:
+          - name: Prometheus
+            type: prometheus
+            uid: prometheus
+            url: http://kube-prom-stack-kube-prome-prometheus.monitoring:9090/prometheus
+            access: proxy
+            isDefault: true
+            jsonData:
+              httpMethod: POST
+              timeInterval: 180s
 
     grafana.ini:
       rendering:
@@ -77,12 +119,14 @@ kube-prometheus-stack:
     prometheusSpec:
       podMonitorSelectorNilUsesHelmValues: false
       routePrefix: /prometheus
-      retention: 7d
+      retention: 3d
+      retentionSize: "2GB"
+      walCompression: true
       scrapeInterval: "180s"
       resources:
         limits:
           cpu: 200m
-          memory: 1G
+          memory: 512Mi
         requests:
           cpu: 10m
           memory: 50Mi
@@ -158,32 +202,9 @@ kube-prometheus-stack:
           static_configs:
             - targets: ['gateway.proxmox.homelab:8001']
 
-        - job_name: 'istiod'
-          kubernetes_sd_configs:
-          - role: endpoints
-            namespaces:
-              names:
-              - istio-system
-          relabel_configs:
-          - source_labels: [__meta_kubernetes_service_name, __meta_kubernetes_endpoint_port_name]
-            action: keep
-            regex: istiod;http-monitoring
-
-        - job_name: 'envoy-stats'
-          metrics_path: /stats/prometheus
-          kubernetes_sd_configs:
-          - role: pod
-
-          relabel_configs:
-          - source_labels: [__meta_kubernetes_pod_container_port_name]
-            action: keep
-            regex: '.*-envoy-prom'
-
   alertmanager:
     enabled: false
 
   kubeProxy:
-    enabled: true
-    serviceMonitor:
-      enabled: false
+    enabled: false
 
