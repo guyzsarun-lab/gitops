@@ -10,7 +10,7 @@ spec:
         resources:
           limits:
             cpu: 500m
-            memory: 2Gi
+            memory: 1.5Gi
         volumeMounts:
         - name: paperless-data
           mountPath: /usr/src/paperless/export
@@ -31,14 +31,39 @@ spec:
           value: http://localhost:3000
         - name: PAPERLESS_TIKA_ENDPOINT
           value: http://localhost:9998
+        - name: PAPERLESS_WEBSERVER_WORKERS
+          value: "1"
+        - name: PAPERLESS_TASK_WORKERS
+          value: "1"
+        - name: PAPERLESS_THREADS_PER_WORKER
+          value: "1"
+        - name: MALLOC_ARENA_MAX
+          value: "2"
       - name: gotenberg
         image: docker.io/gotenberg/gotenberg:8.40
         command:
           - "gotenberg"
           - "--chromium-disable-javascript=true"
           - "--chromium-allow-list=^file:///tmp/.*"
+        resources:
+          requests:
+            cpu: 20m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
       - name: tika
         image: docker.io/apache/tika:3.4.0.0
+        env:
+        - name: JDK_JAVA_OPTIONS
+          value: "-Xms32m -Xmx128m -XX:+UseSerialGC"
+        resources:
+          requests:
+            cpu: 20m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
       volumes:
       - name: paperless-data
         persistentVolumeClaim:
