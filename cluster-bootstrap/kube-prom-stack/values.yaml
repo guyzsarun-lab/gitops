@@ -156,20 +156,6 @@ kube-prometheus-stack:
               labels:
                 instance: 'pi4'
 
-        - job_name: minio-cluster
-          metrics_path: /minio/v2/metrics/cluster
-          scheme: http
-          static_configs:
-            - targets:
-              - server.proxmox.homelab:9000
-
-        - job_name: minio-bucket
-          metrics_path: /minio/v2/metrics/bucket
-          scheme: http
-          static_configs:
-            - targets:
-              - server.proxmox.homelab:9000
-
         - job_name: vault
           metrics_path: /v1/sys/metrics
           params:

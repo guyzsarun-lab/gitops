@@ -290,9 +290,9 @@
     - Jellyfin:
         href: https://jellyfin.proxmox.homelab
         icon: sh-jellyfin
-    - Minio:
-        href: https://minio.proxmox.homelab
-        icon: sh-minio
+    - Garage:
+        href: http://server.proxmox.homelab:3909
+        icon: sh-garage
         description: S3 Object storage
 
 - Documents:

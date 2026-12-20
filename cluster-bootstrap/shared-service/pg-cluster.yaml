@@ -26,13 +26,13 @@ spec:
       data:
         compression: gzip
       destinationPath: "s3://postgres/"
-      endpointURL: "http://server.proxmox.homelab:9000"
+      endpointURL: "http://server.proxmox.homelab:3900"
       s3Credentials:
         accessKeyId:
-          name: aws-creds
+          name: garage-s3-creds
           key: ACCESS_KEY_ID
         secretAccessKey:
-          name: aws-creds
+          name: garage-s3-creds
           key: ACCESS_SECRET_KEY
       wal:
         compression: gzip
