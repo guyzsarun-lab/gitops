@@ -9,7 +9,7 @@ spec:
       - name: application
         resources:
           limits:
-            memory: 128Mi
+            memory: 256Mi
         envFrom:
         - secretRef:
             name: homepage-secret
