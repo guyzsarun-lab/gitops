@@ -190,19 +190,17 @@
         widget:
             type: prometheus
             url:  http://prometheus-operated.monitoring.svc.cluster.local:9090/prometheus/
-    - Uptime Kuma:
-        href: https://kuma.proxmox.homelab
-        description: Service monitoring
-        icon: sh-uptime-kuma
-
+    - Gatus:
+        href: https://gatus.proxmox.homelab
+        description: Service health monitoring
+        icon: sh-gatus
+        widget:
+            type: gatus
+            url: https://gatus.proxmox.homelab
     - Loki:
         href: https://k8s.proxmox.homelab/grafana/a/grafana-lokiexplore-app/explore
         description: Log aggregation system
         icon: sh-loki
-    - Jaeger:
-        href: https://k8s.proxmox.homelab/jaeger
-        description: Distributed tracing
-        icon: /icons/jaeger.png
 
 - Applications:
     - HomeAssistant:
@@ -226,10 +224,6 @@
             type: changedetectionio
             url: http://detector-changedetection.default.svc.cluster.local:5000
             key: {{HOMEPAGE_VAR_CHANGEDETECTION_KEY}}
-    # - Maybe Finance:
-    #     href: https://maybe.proxmox.local
-    #     description: Personal finance management
-    #     icon: sh-maybe
     - Actual:
         href: https://actual.proxmox.homelab/budget
         description: Personal finance management
@@ -238,19 +232,30 @@
         href: https://gateway.proxmox.homelab/glance
         description: Personal dashboard
         icon: sh-glance
+    - Dawarich:
+        href: https://dawarich.proxmox.homelab
+        description: Location history tracking
+        icon: sh-dawarich
+    - HealthLog:
+        href: https://healthlog.proxmox.homelab
+        description: Personal health tracking
+        icon: sh-healthlog
+    - OpenTodo:
+        href: https://opentodo.proxmox.homelab
+        description: Task and to-do management
+        icon: sh-opentodo
     - MLflow:
         href: https://mlflow.proxmox.homelab
         description: Machine learning lifecycle management
         icon: si-mlflow
-    # - AdventureLog:
-    #     href: https://adventurelog.proxmox.homelab
-    #     description: Trip planning and tracking
-    #     icon: sh-adventurelog
-
+    - LiteLLM:
+        href: https://litellm.proxmox.homelab
+        description: LLM API gateway
+        icon: sh-litellm
 
 - Media:
     - Immich:
-        href: http://raspberry.proxmox.homelab:2283
+        href: https://immich.proxmox.homelab
         description: Google Photos alternative
         icon: sh-immich
         widget:
@@ -263,33 +268,38 @@
         href: https://homebox.proxmox.homelab
         description: Inventory management
         icon: sh-homebox
-    # - Calibre:
-    #     href: https://calibre.proxmox.homelab
-    #     description: E-book management
-    #     icon: sh-calibre.png
-    #     widget:
-    #         type: calibreweb
-    #         url: http://calibre-application.default.svc.cluster.local:3000
-    #         username: {{HOMEPAGE_VAR_CALIBRE_USERNAME}}
-    #         password: {{HOMEPAGE_VAR_CALIBRE_PASSWORD}}
-    - Booklore:
-        href: https://booklore.proxmox.homelab
+    - BookOrbit:
+        href: https://bookorbit.proxmox.homelab
         description: E-book management
-        icon: sh-booklore
+        icon: sh-bookorbit
     - Audiobookshelf:
         href: https://audiobook.proxmox.homelab
         description: Audiobook management
         icon: sh-audiobookshelf
-    # - Harbor:
-    #     href: https://harbor.proxmox.homelab
-    #     description: Docker Image registry
-    #     icon: sh-harbor
     - Jellyseerr:
         href: https://jellyseer.proxmox.homelab
+        description: Media request management
         icon: sh-jellyseerr
     - Jellyfin:
         href: https://jellyfin.proxmox.homelab
+        description: Media server
         icon: sh-jellyfin
+    - Sonarr:
+        href: https://sonarr.proxmox.homelab
+        description: TV series management
+        icon: sh-sonarr
+    - Radarr:
+        href: https://radarr.proxmox.homelab
+        description: Movie management
+        icon: sh-radarr
+    - Prowlarr:
+        href: https://prowlarr.proxmox.homelab
+        description: Indexer manager
+        icon: sh-prowlarr
+    - qBittorrent:
+        href: https://qbittorrent.proxmox.homelab
+        description: Torrent client
+        icon: sh-qbittorrent
     - Garage:
         href: http://server.proxmox.homelab:3909
         icon: sh-garage
@@ -306,18 +316,22 @@
             username: {{HOMEPAGE_VAR_NEXTCLOUD_USERNAME}}
             password: {{HOMEPAGE_VAR_NEXTCLOUD_PASSWORD}}
             fields: ["cpuload", "memoryusage", "freespace", "numfiles"]
-    - Linkwarden:
-        href: https://linkwarden.proxmox.homelab
-        description: Bookmark management
-        icon: sh-linkwarden
-        widget:
-            type: linkwarden
-            url: https://linkwarden.proxmox.homelab
-            key: {{HOMEPAGE_VAR_LINKWARDEN_KEY}}
     - Paperless:
         href: https://paperless.proxmox.homelab/
         description: Document management system
         icon: si-paperlessngx-#17541F
+    - Karakeep:
+        href: https://karakeep.proxmox.homelab
+        description: Bookmark management
+        icon: sh-karakeep
+    - Memos:
+        href: https://memos.proxmox.homelab
+        description: Lightweight note taking
+        icon: sh-memos
+    - AFFiNE:
+        href: https://affine.proxmox.homelab
+        description: Knowledge base and workspace
+        icon: sh-affine
 
 - Tools:
     - ArgoCD:
@@ -328,14 +342,6 @@
             type: argocd
             url: https://argo.proxmox.homelab
             key: {{HOMEPAGE_VAR_ARGOCD_KEY}}
-    - DevOps Toolchain:
-        href: https://gateway.proxmox.homelab/toolchain/
-        description: HomeLab Infrastructure and Deployment
-        icon: sh-kubernetes
-    - CyberChef:
-        href: https://gateway.proxmox.homelab/cyberchef/
-        description: Utility for Cyber Security
-        icon: sh-cyberchef
     - n8n:
         href: https://n8n-automation.proxmox.homelab/
         description: Workflow automation
@@ -348,11 +354,6 @@
         href: https://borg.proxmox.homelab
         description: Backup and archiving
         icon: sh-borg
-    # - qBittorrent:
-    #     href: https://qbittorrent.proxmox.homelab
-    #     icon: sh-qbittorrent
-    #     description: Torrent client
-
 
 - Networking:
     - adguard:
@@ -378,17 +379,10 @@
         href: http://kong-manager.proxmox.homelab/
         description: API Gateway
         icon: si-kong
-    - Kiali:
-        href: https://k8s.proxmox.homelab/kiali/
-        description: Service mesh observability
-        icon: /icons/kiali.png
-    - zerotier:
-        href: https://my.zerotier.com
-        icon: sh-zerotier
+    - Tailscale:
+        href: https://login.tailscale.com/admin/machines
+        icon: sh-tailscale
         description: VPN Remote access
-        ping: zerotier.com
-
-
 
 - IAM and Security:
     - Keycloak:
@@ -399,5 +393,9 @@
         href: https://vault.proxmox.homelab
         description: Secrets management
         icon: sh-hashicorp-vault-light
+    - Vaultwarden:
+        href: https://vaultwarden.guyzsarun.xyz
+        description: Password manager
+        icon: sh-vaultwarden
 
 
